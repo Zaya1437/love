@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JDM • Тату • Страйкбол</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* БАЗОВЫЕ СТИЛИ */
+        :root {
+            --jdm-red: #ff0022;
+            --tattoo-black: #1a1a1a;
+            --airsoft-green: #00a86b;
+            --dark-bg: #0a0a0a;
+            --neon-blue: #00ffff;
+            --neon-pink: #ff00ff;
+            --carbon: #222;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', 'Arial Narrow', sans-serif;
+        }
+        
+        /* ТИПОГРАФИЯ */
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap');
+        
+        /* АНИМИРОВАННЫЙ ФОН */
+        body {
+            min-height: 100vh;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 0, 34, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 168, 107, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 255, 255, 0.05) 0%, transparent 50%),
+                #0a0a0a;
+            background-attachment: fixed;
+            overflow-x: hidden;
+            color: #fff;
+            position: relative;
+        }
+        
+        /* ЭФФЕКТ РАСХОДЯЩИХСЯ КРУГОВ */
+        .pulse-circles {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .pulse-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 2px solid var(--jdm-red);
+            border-radius: 50%;
+            animation: pulse 4s infinite ease-in-out;
+        }
+        
+        .pulse-circle:nth-child(2) {
+            border-color: var(--airsoft-green);
+            animation-delay: 1s;
+        }
+        
+        .pulse-circle:nth-child(3) {
+            border-color: var(--neon-blue);
+            animation-delay: 2s;
+        }
+        
+        @keyframes pulse {
+            0% { width: 0; height: 0; opacity: 1; }
+            100% { width: 100vh; height: 100vh; opacity: 0; }
+        }
+        
+        /* ОСНОВНОЙ КОНТЕЙНЕР */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* ХЕДЕР */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--jdm-red), 
+                var(--airsoft-green), 
+                var(--neon-blue), 
+                transparent);
+        }
+        
+        .main-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--jdm-red), var(--neon-blue), var(--airsoft-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(223, 3, 32, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* АВАТАР */
+        .avatar-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .avatar-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid transparent;
+            background: linear-gradient(45deg, var(--jdm-red), var(--neon-blue), var(--airsoft-green)) border-box;
+            box-shadow: 
+                0 0 30px rgba(189, 4, 29, 0.3),
+                0 0 60px rgba(0, 255, 255, 0.2);
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+        
+        .avatar-container:hover {
+            transform: scale(1.1) rotate(15deg);
+            animation: avatarGlow 1s infinite alternate;
+        }
+        
+        @keyframes avatarGlow {
+            from { box-shadow: 0 0 30px rgba(255, 0, 34, 0.3); }
+            to { box-shadow: 0 0 50px rgba(255, 0, 34, 0.7); }
+        }
+        
+        .avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .avatar-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: var(--jdm-red);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* СЕКЦИИ ХОББИ */
+        .hobby-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .hobby-card {
+            background: rgba(27, 26, 26, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(77, 4, 4, 0.1);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .hobby-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--jdm-red);
+            box-shadow: 
+                0 15px 35px rgba(196, 3, 28, 0.2),
+                inset 0 0 20px rgba(255, 0, 34, 0.1);
+        }
+        
+        .hobby-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .jdm-icon { color: var(--jdm-red); }
+        .tattoo-icon { color: var(--tattoo-black); }
+        .airsoft-icon { color: var(--airsoft-green); }
+        
+        .hobby-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .hobby-desc {
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .hobby-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tag {
+            background: rgba(250, 38, 1, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #fff;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .tag:hover {
+            background: var(--jdm-red);
+            transform: scale(1.05);
+        }
+        
+        /* ГАЛЕРЕЯ */
+        .gallery {
+            margin-bottom: 60px;
+        }
+        
+        .gallery-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            background: linear-gradient(45deg, var(--jdm-red), var(--neon-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 250px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 0, 34, 0.4);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        /* СОЦСЕТИ */
+        .social-section {
+            margin-bottom: 60px;
+        }
+        
+        .social-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+        
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .social-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(153, 14, 14, 0.1), transparent);
+            transition: 0.5s;
+        }
+        
+        .social-card:hover::before {
+            left: 100%;
+        }
+        
+        .social-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--jdm-red);
+            background: rgba(255, 2, 36, 0.1);
+        }
+        
+        .social-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .social-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        /* ФУТЕР */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+            color: #666;
+            position: relative;
+        }
+        
+        .footer::before {
+            content: '⚡';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            animation: spin 3s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: translateX(-50%) rotate(0deg); }
+            to { transform: translateX(-50%) rotate(360deg); }
+        }
+        
+        .footer-text {
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        
+        .footer-signature {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--jdm-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* АДАПТИВНОСТЬ */
+        @media (max-width: 768px) {
+            .main-title { font-size: 2.5rem; }
+            .hobby-sections { grid-template-columns: 1fr; }
+            .social-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title { font-size: 2rem; }
+            .social-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+        
+        /* ДОПОЛНИТЕЛЬНЫЕ ЭФФЕКТЫ */
+        .typing-effect {
+            border-right: 2px solid var(--jdm-red);
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3s steps(30, end), blink 1s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: var(--jdm-red) }
+        }
+        
+        /* ЭФФЕКТ КАПЕЛЬ КРАСКИ */
+        .ink-drop {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, var(--jdm-red) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.3;
+            filter: blur(20px);
+            animation: inkSpread 4s infinite;
+            z-index: -1;
+        }
+        
+        @keyframes inkSpread {
+            0% { transform: scale(0); opacity: 0.5; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ЭФФЕКТ ПУЛЬСАЦИИ -->
+    <div class="pulse-circles">
+        <div class="pulse-circle"></div>
+        <div class="pulse-circle"></div>
+        <div class="pulse-circle"></div>
+    </div>
+    
+    <!-- ЭФФЕКТ КАПЕЛЬ -->
+    <div class="ink-drop" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+    <div class="ink-drop" style="top: 60%; left: 80%; animation-delay: 1s; background: radial-gradient(circle, var(--airsoft-green) 0%, transparent 70%);"></div>
+    <div class="ink-drop" style="top: 80%; left: 30%; animation-delay: 2s; background: radial-gradient(circle, var(--neon-blue) 0%, transparent 70%);"></div>
+    
+    <div class="main-container">
+        <!-- ХЕДЕР -->
+        <header class="header">
+            <h1 class="main-title">JDM • TATTOO • AIRSOFT</h1>
+            <p class="subtitle typing-effect">
+                Скорость на асфальте, искусство на коже, адреналин в лесу
+            </p>
+        </header>
+        
+        <!-- АВАТАР -->
+        <section class="avatar-section">
+            <div class="avatar-container">
+                <img src="jq.jpg" alt="Мой аватар" class="avatar">
+                <div class="avatar-badge">
+                    <i class="fas fa-bolt"></i>
+                </div>
+            </div>
+            
+            <div class="avatar-info">
+                <h2 style="font-size: 2rem; margin-bottom: 10px; color: var(--jdm-red);">ДРИФТЕР • ХУДОЖНИК • СТРАЙКБОЛИСТ</h2>
+                <p style="color: #aaa; max-width: 400px; line-height: 1.6;">
+                    Объединяю скорость японских авто, эстетику боди-арта 
+                    и тактику страйкбола в один стиль жизни. Каждый день — 
+                    новая глава, каждый проект — вызов.
+                </p>
+            </div>
+        </section>
+        
+        <!-- СЕКЦИИ ХОББИ -->
+        <section class="hobby-sections">
+            <!-- JDM -->
+            <div class="hobby-card">
+                <div class="hobby-icon jdm-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <h3 class="hobby-title">JDM Культура</h3>
+                <p class="hobby-desc">
+                    Больше чем просто автомобили — это философия. 
+                    Тюнинг, дрифт, ночные гонки по пустым трассам. 
+                    Моя мечта mark2 — не просто машина, а продолжение личности.
+                </p>
+                <div class="hobby-tags">
+                    <span class="tag">Дрифт</span>
+                    <span class="tag">Тюнинг</span>
+                    <span class="tag">mark2</span>
+                    <span class="tag">Токийские ночи</span>
+                </div>
+            </div>
+            
+            <!-- ТАТУ -->
+            <div class="hobby-card">
+                <div class="hobby-icon tattoo-icon">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3 class="hobby-title">Искусство Тату</h3>
+                <p class="hobby-desc">
+                    Кожа — холст, боль — медитация. Любимые стили 
+                    япония, реализме и олд скул. Каждая татуировка — 
+                    история, запечатленная на всю жизнь.
+                </p>
+                <div class="hobby-tags">
+                    <span class="tag">Япония</span>
+                    <span class="tag">Реализм</span>
+                    <span class="tag">олд скул</span>
+                    <span class="tag">Эскизы</span>
+                </div>
+            </div>
+            
+            <!-- СТРАЙКБОЛ -->
+            <div class="hobby-card">
+                <div class="hobby-icon airsoft-icon">
+                    <i class="fas fa-crosshairs"></i>
+                </div>
+                <h3 class="hobby-title">Страйкбол</h3>
+                <p class="hobby-desc">
+                    Тактика, команда, адреналин. Командую отрядом 
+                    на полигоне, стратегия важнее силы. Модернизация оружия — 
+                    отдельное искусство.
+                </p>
+                <div class="hobby-tags">
+                    <span class="tag">Тактика</span>
+                    <span class="tag">Модернизация</span>
+                    <span class="tag">Полигон</span>
+                    <span class="tag">Команда</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ГАЛЕРЕЯ -->
+        <section class="gallery">
+            <h2 class="gallery-title">МОЯ ГАЛЕРЕЯ</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://i.ytimg.com/vi/C4hfdCuxu_A/maxresdefault.jpg" alt="JDM Авто">
+                    <div class="gallery-caption">Моя цель выглядит так </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/da/af/83/daaf833b5769352f2b736b6d47eb808e.jpg" alt="Тату эскиз">
+                    <div class="gallery-caption">Эскиз нового проекта</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://firetag-rus.ru/images/blog/31/strajkbol_7.jpg" alt="Страйкбол">
+                    <div class="gallery-caption">На полигоне</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://avatars.mds.yandex.net/get-autoru-vos/5444952/64a02486649859408c43b75d41f16869/1200x900" alt="Тюнинг">
+                    <div class="gallery-caption">Работа в гараже</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- СОЦСЕТИ -->
+        <section class="social-section">
+            <h2 class="social-title">СВЯЖИСЬ СО МНОЙ</h2>
+            <div class="social-grid">
+                
+                <a href="https://t.me/Zaya1437" class="social-card" target="_blank">
+                    <div class="social-icon" style="color: #0088cc;">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <div class="social-name">Telegram</div>
+                    <div style="font-size: 0.9rem; color: #aaa; margin-top: 5px;">Быстрая связь</div>
+                </a>
+                
+                <a href="https://www.youtube.com/@%D0%B7%D0%B0%D1%8F%D1%861437" class="social-card" target="_blank">
+                    <div class="social-icon" style="color: #FF0000;">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="social-name">YouTube</div>
+                    <div style="font-size: 0.9rem; color: #aaa; margin-top: 5px;">Дрифт и тюнинг</div>
+                </a>
+                
+                <a href="https://vk.com/p.glasses" class="social-card" target="_blank">
+                    <div class="social-icon" style="color: #4C75A3;">
+                        <i class="fab fa-vk"></i>
+                    </div>
+                    <div class="social-name">ВКонтакте</div>
+                    <div style="font-size: 0.9rem; color: #aaa; margin-top: 5px;">Группа автотематики</div>
+                </a>
+                
+                <a href="https://github.com/Zaya1437" class="social-card" target="_blank">
+                    <div class="social-icon" style="color: #fff;">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <div class="social-name">GitHub</div>
+                    <div style="font-size: 0.9rem; color: #aaa; margin-top: 5px;">Проекты по дизайну</div>
+                </a>
+                
+                <a href="https://discord.gg" class="social-card" target="_blank">
+                    <div class="social-icon" style="color: #7289DA;">
+                        <i class="fab fa-discord"></i>
+                    </div>
+                    <div class="social-name">Discord</div>
+                    <div style="font-size: 0.9rem; color: #aaa; margin-top: 5px;">Страйкбол сообщество</div>
+                </a>
+            </div>
+        </section>
+        
+        <!-- ФУТЕР -->
+        <footer class="footer">
+            <p class="footer-text">© 2024 SPEED • ART • ADRENALINE</p>
+            <p class="footer-text">Все права на стиль защищены</p>
+            <div class="footer-signature">NO COMPROMISE</div>
+        </footer>
+    </div>
+
+    <script>
+        // АНИМАЦИИ И ИНТЕРАКТИВ
+        
+        // Анимация появления элементов
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚗 JDM страница загружена!');
+            
+            // Анимация карточек хобби
+            const hobbyCards = document.querySelectorAll('.hobby-card');
+            hobbyCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200 + 300);
+            });
+            
+            // Анимация галереи
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            galleryItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'scale(0.8)';
+                
+                setTimeout(() => {
+                    item.style.transition = 'all 0.5s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'scale(1)';
+                }, index * 100 + 800);
+            });
+            
+            // Анимация соц-карточек
+            const socialCards = document.querySelectorAll('.social-card');
+            socialCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateX(' + (index % 2 === 0 ? '-50px' : '50px') + ')';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateX(0)';
+                }, index * 100 + 1200);
+            });
+            
+            // Эффект набора текста
+            const typingText = document.querySelector('.typing-effect');
+            setTimeout(() => {
+                typingText.style.animation = 'none';
+                typingText.style.borderRight = 'none';
+            }, 3000);
+            
+            // Эффект при клике на аватар
+            const avatar = document.querySelector('.avatar-container');
+            avatar.addEventListener('click', function() {
+                // Создаем эффект вспышки
+                const flash = document.createElement('div');
+                flash.style.position = 'fixed';
+                flash.style.top = '0';
+                flash.style.left = '0';
+                flash.style.width = '100%';
+                flash.style.height = '100%';
+                flash.style.background = 'rgba(255, 0, 34, 0.3)';
+                flash.style.zIndex = '1000';
+                flash.style.animation = 'flash 0.5s ease-out';
+                document.body.appendChild(flash);
+                
+                // Создаем стиль для анимации вспышки
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes flash {
+                        0% { opacity: 1; }
+                        100% { opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                // Удаляем через 0.5 секунд
+                setTimeout(() => {
+                    flash.remove();
+                    style.remove();
+                }, 500);
+                
+                // Изменяем заголовок на 3 секунды
+                const title = document.querySelector('.main-title');
+                const originalText = title.textContent;
+                title.textContent = 'SPEED • PAIN • GLORY';
+                title.style.color = 'var(--jdm-red)';
+                
+                setTimeout(() => {
+                    title.textContent = originalText;
+                    title.style.color = '';
+                }, 3000);
+                
+                // Создаем частицы
+                createParticles(avatar);
+            });
+            
+            // Параллакс эффект при движении мыши
+            document.addEventListener('mousemove', function(e) {
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                // Двигаем круги пульсации
+                const pulse = document.querySelector('.pulse-circles');
+                pulse.style.transform = `translate(calc(-50% + ${x * 50}px), calc(-50% + ${y * 50}px))`;
+                
+                // Наклоняем карточки
+                hobbyCards.forEach(card => {
+                    card.style.transform = `
+                        translateY(-5px)
+                        rotateX(${y * 5}deg)
+                        rotateY(${x * 5}deg)
+                    `;
+                });
+            });
+        });
+        
+        // Создание частиц при клике
+        function createParticles(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            const colors = ['#ff0022', '#00a86b', '#00ffff', '#ff00ff'];
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.width = '10px';
+                particle.style.height = '10px';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.borderRadius = '50%';
+                particle.style.left = centerX + 'px';
+                particle.style.top = centerY + 'px';
+                particle.style.zIndex = '1000';
+                particle.style.pointerEvents = 'none';
+                
+                document.body.appendChild(particle);
+                
+                // Анимация разлета частиц
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 2 + Math.random() * 3;
+                const vx = Math.cos(angle) * speed;
+                const vy = Math.sin(angle) * speed;
+                
+                let x = 0, y = 0;
+                const animate = () => {
+                    x += vx;
+                    y += vy;
+                    particle.style.transform = `translate(${x}px, ${y}px) scale(${1 - Math.sqrt(x*x + y*y) / 100})`;
+                    particle.style.opacity = 1 - Math.sqrt(x*x + y*y) / 100;
+                    
+                    if (Math.sqrt(x*x + y*y) < 100) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        particle.remove();
+                    }
+                };
+                
+                animate();
+            }
+        }
+        
+        // Эффект при наведении на галерею
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                const randomColor = ['#ff0022', '#00a86b', '#00ffff'][Math.floor(Math.random() * 3)];
+                this.style.boxShadow = `0 10px 30px ${randomColor}80`;
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '';
+            });
+        });
+        
+        // Системное время для динамического приветствия
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            let greeting;
+            
+            if (hour < 6) greeting = "Гонки до рассвета";
+            else if (hour < 12) greeting = "Утро тюнинга";
+            else if (hour < 18) greeting = "День стратегий";
+            else greeting = "Ночь скорости";
+            
+            const subtitle = document.querySelector('.subtitle');
+            if (!subtitle.classList.contains('typing-effect')) {
+                subtitle.textContent = greeting;
+            }
+        }
+        
+        // Обновляем каждую минуту
+        setInterval(updateGreeting, 60000);
+        updateGreeting();
+        
+        // Эффект звука при наведении (опционально)
+        document.querySelectorAll('.social-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                // Можно добавить звуковые эффекты
+                console.log('🔊 Наведение на ' + this.querySelector('.social-name').textContent);
+            });
+        });
+        
+        // Рандомные факты в консоли
+        const facts = [
+            "🎌 Первая JDM машина была куплена в 1998",
+            "🖌️ Первая тату сделана в 18 лет",
+            "🎯 Лучший результат в страйкболе: 15 подряд попаданий",
+            "🚗 Любимая марка: Nissan",
+            "🎨 Стиль тату: японский икебана",
+            "⚙️ Модернизировал 3 страйкбольных автомата"
+        ];
+        
+        console.log('💡 Факт: ' + facts[Math.floor(Math.random() * facts.length)]);
+        
+        // Автоматическая смена фона каждые 10 секунд (опционально)
+        let bgIndex = 0;
+        const backgrounds = [
+            'radial-gradient(circle at 20% 80%, rgba(255, 0, 34, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(0, 168, 107, 0.1) 0%, transparent 50%), #0a0a0a',
+            'radial-gradient(circle at 30% 70%, rgba(0, 168, 107, 0.1) 0%, transparent 50%), radial-gradient(circle at 70% 30%, rgba(0, 255, 255, 0.1) 0%, transparent 50%), #0a0a0a',
+            'radial-gradient(circle at 40% 60%, rgba(0, 255, 255, 0.1) 0%, transparent 50%), radial-gradient(circle at 60% 40%, rgba(255, 0, 34, 0.1) 0%, transparent 50%), #0a0a0a'
+        ];
+        
+        setInterval(() => {
+            document.body.style.background = backgrounds[bgIndex];
+            bgIndex = (bgIndex + 1) % backgrounds.length;
+        }, 10000);
+    </script>
+</body>
+</html>
